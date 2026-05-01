@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound, but gently. — A guide for sensitive ears</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F0E8;
+  --card: #FDFAF5;
+  --sage: #5C7A62;
+  --sage-light: #8DAA91;
+  --sage-dim: #DCE9DD;
+  --blush: #E8C4A8;
+  --blue: #4A6FA5;
+  --blue-dim: #E0E8F4;
+  --amber: #C4956A;
+  --amber-dim: #F5EBE0;
+  --lavender: #7A7A9D;
+  --lavender-dim: #EAEAF5;
+  --text: #2A2622;
+  --muted: #7A6F65;
+  --border: rgba(60,50,40,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* grain */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:.6;
+}
+
+/* blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+.b1{width:500px;height:500px;background:#8DAA91;opacity:.12;top:-150px;right:-100px;}
+.b2{width:350px;height:350px;background:#E8C4A8;opacity:.18;bottom:50px;left:-80px;}
+.b3{width:250px;height:250px;background:#7A7A9D;opacity:.08;top:50%;left:40%;}
+
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 24px 80px;}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:72px 0 56px;
+  animation:fadeUp .7s ease both;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--sage);color:white;
+  font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;
+  padding:6px 16px;border-radius:100px;margin-bottom:24px;
+}
+.hero h1{
+  font-family:'Lora',serif;
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  font-weight:600;line-height:1.12;margin-bottom:16px;
+  color:var(--text);
+}
+.hero h1 em{color:var(--sage);font-style:italic;}
+.hero p{
+  font-size:1rem;color:var(--muted);
+  max-width:480px;margin:0 auto;line-height:1.8;font-weight:300;
+}
+
+/* NAV */
+.nav{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:0 0 44px;animation:fadeUp .7s ease .15s both;
+}
+.pill{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);border-radius:100px;padding:9px 20px;
+  font-size:.82rem;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .2s ease;
+  outline:none;
+}
+.pill:hover{border-color:var(--sage);color:var(--sage);}
+.pill.on{background:var(--sage);border-color:var(--sage);color:white;box-shadow:0 4px 18px rgba(92,122,98,.28);}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(370px,1fr));
+  gap:20px;margin-bottom:24px;
+}
+
+/* CARD */
+.card{
+  background:var(--card);border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 1px 16px rgba(0,0,0,.05);
+  display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
+  animation:fadeUp .5s ease both;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.09);}
+.card.gone{display:none;}
+
+.card-top{
+  height:150px;display:flex;align-items:center;justify-content:center;
+  font-size:56px;flex-shrink:0;position:relative;
+}
+.card-badge{
+  position:absolute;top:14px;left:14px;
+  font-size:9px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;
+  padding:4px 12px;border-radius:100px;
+}
+.card-body{padding:20px 24px 26px;}
+.card-title{
+  font-family:'Lora',serif;font-size:1.2rem;font-weight:600;
+  margin-bottom:8px;color:var(--text);line-height:1.25;
+}
+.card-sub{font-size:.8rem;color:var(--muted);font-style:italic;margin-bottom:10px;}
+.card-desc{font-size:.875rem;color:var(--muted);line-height:1.75;margin-bottom:14px;font-weight:300;}
+.tips{display:flex;flex-direction:column;gap:7px;}
+.tip{display:flex;gap:9px;align-items:flex-start;font-size:.83rem;color:var(--text);}
+.dot{
+  flex-shrink:0;width:16px;height:16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:white;margin-top:2px;
+}
+
+/* WIDE card spans full width */
+.wide{grid-column:1/-1;flex-direction:row;}
+.wide .card-top{width:180px;height:auto;min-height:160px;flex-shrink:0;font-size:64px;}
+.wide .card-body{flex:1;}
+
+/* IPHONE CARD */
+.iphone-card{
+  background:linear-gradient(135deg,#4A6B52 0%,#2d4d36 100%);
+  border-radius:20px;padding:32px 30px;color:white;
+  position:relative;overflow:hidden;margin-bottom:0;
+  border:1px solid rgba(255,255,255,.08);
+  animation:fadeUp .6s ease .2s both;
+}
+.iphone-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.iphone-card::after{
+  content:'';position:absolute;bottom:-80px;left:-30px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.04);
+}
+.iphone-card h2{
+  font-family:'Lora',serif;font-size:1.4rem;font-weight:600;
+  margin-bottom:4px;position:relative;z-index:1;
+}
+.iphone-card .sub{
+  font-size:.8rem;opacity:.6;margin-bottom:26px;
+  font-weight:300;position:relative;z-index:1;
+}
+.steps{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1;}
+.step{display:flex;gap:14px;align-items:flex-start;}
+.step-n{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:500;
+}
+.step-title{font-size:.9rem;font-weight:500;margin-bottom:2px;}
+.step-desc{font-size:.78rem;opacity:.6;font-weight:300;}
+
+/* FOOTER */
+.footer{text-align:center;padding:48px 0 0;}
+.footer p{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:1rem;color:var(--muted);line-height:1.9;
+}
+.heart{color:#E8A090;}
+
+/* ANIM */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;}
+  .wide{flex-direction:column;}
+  .wide .card-top{width:100%;height:130px;}
+  .hero h1{font-size:2.1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">🌿 for sensitive ears</span>
+    <h1>Sound, but <em>gently.</em></h1>
+    <p>A friendly guide to enjoying audio on iPhone — even when loud sounds or headphones feel overwhelming.</p>
+  </div>
+
+  <nav class="nav">
+    <button class="pill on" data-f="all">✨ All options</button>
+    <button class="pill" data-f="earplug">🔇 Earplugs</button>
+    <button class="pill" data-f="bone">🦴 Bone conduction</button>
+    <button class="pill" data-f="airpods">🍎 AirPods tips</button>
+    <button class="pill" data-f="iphone">📱 iPhone settings</button>
+  </nav>
+
+  <div class="grid" id="cards">
+
+    <!-- Loop -->
+    <div class="card" data-c="earplug">
+      <div class="card-top" style="background:#DCE9DD;">
+        <span class="card-badge" style="background:#5C7A62;color:white;">Earplugs</span>
+        🔇
+      </div>
+      <div class="card-body">
+        <div class="card-title">Loop Earplugs</div>
+        <div class="card-sub">Best for: sensitive ears in loud places</div>
+        <div class="card-desc">Not your average foam plugs — Loop filters reduce volume while keeping sound clear and natural. Super popular with people who have sound sensitivity (hyperacusis).</div>
+        <div class="tips">
+          <div class="tip"><span class="dot" style="background:#5C7A62;">✓</span>Loop Quiet → maximum noise reduction</div>
+          <div class="tip"><span class="dot" style="background:#5C7A62;">✓</span>Loop Experience → concerts &amp; daily use</div>
+          <div class="tip"><span class="dot" style="background:#5C7A62;">✓</span>Loop Engage → conversations (least blocking)</div>
+          <div class="tip"><span class="dot" style="background:#5C7A62;">✓</span>Reusable, stylish, and very comfy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eargasm -->
+    <div class="card" data-c="earplug">
+      <div class="card-top" style="background:#F5EBE0;">
+        <span class="card-badge" style="background:#C4956A;color:white;">Earplugs</span>
+        🎶
+      </div>
+      <div class="card-body">
+        <div class="card-title">Eargasm Earplugs</div>
+        <div class="card-sub">Best for: music lovers &amp; concerts</div>
+        <div class="card-desc">High-fidelity filtered earplugs that reduce volume evenly so music still sounds like music — just quieter. A great Loop alternative.</div>
+        <div class="tips">
+          <div class="tip"><span class="dot" style="background:#C4956A;">✓</span>~16–21 dB attenuation</div>
+          <div class="tip"><span class="dot" style="background:#C4956A;">✓</span>Discreet, nearly invisible in the ear</div>
+          <div class="tip"><span class="dot" style="background:#C4956A;">✓</span>Great for concerts, commutes &amp; crowds</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shokz — wide -->
+    <div class="card wide" data-c="bone">
+      <div class="card-top" style="background:#E0E8F4;">
+        <span class="card-badge" style="background:#4A6FA5;color:white;">Bone conduction</span>
+        🦴
+      </div>
+      <div class="card-body">
+        <div class="card-title">Shokz OpenRun — the biggest game changer</div>
+        <div class="card-sub">Best for: the most sensitive ears of all</div>
+        <div class="card-desc">Vibrates through your cheekbones to send sound to your inner ear — nothing goes in or over the ear at all. Pairs to iPhone via Bluetooth just like normal headphones.</div>
+        <div class="tips">
+          <div class="tip"><span class="dot" style="background:#4A6FA5;">✓</span>Completely bypasses the ear canal</div>
+          <div class="tip"><span class="dot" style="background:#4A6FA5;">✓</span>Zero pressure on ears whatsoever</div>
+          <div class="tip"><span class="dot" style="background:#4A6FA5;">✓</span>6–8 hrs battery, lightweight &amp; sweat-proof</div>
+          <div class="tip"><span class="dot" style="background:#4A6FA5;">✓</span>You can still hear your surroundings naturally</div>
+          <div class="tip"><span class="dot" style="background:#4A6FA5;">✓</span>Shokz OpenRun is ~$80–130 on Amazon</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AirPods -->
+    <div class="card" data-c="airpods">
+      <div class="card-top" style="background:#EAEAF5;">
+        <span class="card-badge" style="background:#7A7A9D;color:white;">AirPods tips</span>
+        🍎
+      </div>
+      <div class="card-body">
+        <div class="card-title">AirPods — gentler settings</div>
+        <div class="card-sub">Already have AirPods? Tweak these</div>
+        <div class="card-desc">A few small changes make AirPods way more manageable for sensitive ears — no new purchases needed.</div>
+        <div class="tips">
+          <div class="tip"><span class="dot" style="background:#7A7A9D;">✓</span>Transparency Mode → mix in ambient sound so you need less volume</div>
+          <div class="tip"><span class="dot" style="background:#7A7A9D;">✓</span>Conversation Awareness → auto-lowers when voices detected</div>
+          <div class="tip"><span class="dot" style="background:#7A7A9D;">✓</span>Keep volume below 60% as a starting point</div>
+          <div class="tip"><span class="dot" style="background:#7A7A9D;">✓</span>Check Ear Tip Fit in Settings → Bluetooth → AirPods</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone placeholder card -->
+    <div class="card" data-c="iphone" style="background:linear-gradient(135deg,#DCE9DD,#c8deca);border:none;justify-content:center;align-items:center;padding:32px;text-align:center;min-height:200px;">
+      <div style="font-size:42px;margin-bottom:12px;">📱</div>
+      <div style="font-family:'Lora',serif;font-size:1.1rem;font-weight:600;color:#2d4d36;margin-bottom:6px;">iPhone Volume Limit</div>
+      <div style="font-size:.85rem;color:#4A6B52;font-weight:300;">See step-by-step guide below ↓</div>
+    </div>
+
+  </div>
+
+  <!-- iPhone steps -->
+  <div class="iphone-card" id="ip">
+    <h2>📱 iPhone volume limit — step by step</h2>
+    <p class="sub">Takes about 30 seconds to set up</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div><div class="step-title">Open Settings</div><div class="step-desc">Tap the grey gear icon on your home screen</div></div></div>
+      <div class="step"><div class="step-n">2</div><div><div class="step-title">Go to Sounds &amp; Haptics</div><div class="step-desc">Scroll down and tap it</div></div></div>
+      <div class="step"><div class="step-n">3</div><div><div class="step-title">Tap "Headphone Safety"</div><div class="step-desc">Near the bottom of that menu</div></div></div>
+      <div class="step"><div class="step-n">4</div><div><div class="step-title">Turn on "Reduce Loud Sounds"</div><div class="step-desc">Toggle on, then drag the slider to 75–85 dB for sensitive ears</div></div></div>
+      <div class="step"><div class="step-n">5</div><div><div class="step-title">Done! 🎉</div><div class="step-desc">iPhone now caps all headphone audio at that level automatically</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Everyone deserves to enjoy music comfortably. <span class="heart">♥</span><br>Start gentle, start slow — find what feels right for you.</p>
+  </div>
+
+</div>
+
+<script>
+const pills = document.querySelectorAll('.pill');
+const cards = document.querySelectorAll('.card');
+const ip = document.getElementById('ip');
+
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    pills.forEach(p => p.classList.remove('on'));
+    pill.classList.add('on');
+    const f = pill.dataset.f;
+    cards.forEach(c => {
+      const match = f === 'all' || c.dataset.c === f;
+      c.classList.toggle('gone', !match);
+    });
+    ip.style.display = (f === 'all' || f === 'iphone') ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
